@@ -1,0 +1,1874 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "last_verified_date": "2026-12-12",
+    "jurisdiction_county": "Howard County",
+    "jurisdiction_state": "Maryland",
+    "target_enrollment_deadline": "2027-01-31",
+    "currency": "USD",
+    "hud_ami_reference_year": 2026,
+    "hud_4_person_ami_usd": 134000
+  },
+  "household_profile_defaults": {
+    "household_size": 4,
+    "adults_count": 2,
+    "children_count": 2,
+    "income_range_min_usd": 90000,
+    "income_range_max_usd": 100000,
+    "income_slider_step_usd": 1000,
+    "supported_applicant_modes": [
+      "joint_both_adults",
+      "single_adult_1",
+      "single_adult_2"
+    ]
+  },
+  "programs": [
+    {
+      "program_id": "hoco-mihu",
+      "name": "Howard County Moderate Income Housing Unit (MIHU) Homeownership Program",
+      "short_name": "HoCo MIHU",
+      "jurisdiction": "Howard County",
+      "administering_agency": "Howard County Department of Housing and Community Development (DHCD)",
+      "benefit_type": "reduced_purchase_price_unit",
+      "benefit_range": {
+        "min_usd": 100000,
+        "max_usd": 250000,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": null,
+        "repayment_terms": "Below-market county-capped sale price (typically $180k-$320k resale or $250k-$400k new townhome/condo vs. $475k-$650k+ market value); perpetual MIHU primary-residence and resale price covenant.",
+        "calculation_notes": "Represents built-in purchase price reduction relative to comparable market-rate Howard County condominiums and townhomes."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": 55000,
+        "household_size_4_income_max_usd": 117586,
+        "ami_percent_cap": 80,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 620,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 425000,
+        "first_time_buyer_required": false,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "Howard County DHCD Homebuyer Education Program",
+          "MakingChange, Inc. (Columbia, MD)",
+          "CCCSMD (Columbia, MD)",
+          "Arundel Community Development Services (ACDS)",
+          "Neighborhood Housing Services (NHS) of Baltimore"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": 1000
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-sdlp-homestarter",
+          "hoco-sdlp-homesteader",
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-smartbuy-3",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "mutually_exclusive_with": [],
+        "notes": "MIHU controls the home's purchase price and stacks with Howard County SDLP ($40,000 HomeStarter) plus either an MMP first mortgage or a Conventional HomeReady/Home Possible first mortgage."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "quarterly_window",
+        "quarterly_open_months": [
+          "January",
+          "April",
+          "July",
+          "October"
+        ],
+        "next_open_date": "2027-01-01",
+        "application_cutoff_date": "2027-01-31",
+        "notes": "Open enrollment runs Jan 1 - Jan 31, 2027. Because Jan 31, 2027 falls on a Sunday, submit in-person or staff-verified packets by Friday, Jan 29, 2027 at 4:00 PM EST. First-time buyer status and living or working in Howard County award statutory lottery priority points under County Code Section 13.406."
+      },
+      "required_step_ids": [
+        "step-pull-credit-reports",
+        "step-check-mortgage-fico",
+        "step-build-income-tax-vault",
+        "step-gather-hoco-priority-docs",
+        "step-attend-mihu-orientation",
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval",
+        "step-submit-mihu-january-packet"
+      ],
+      "official_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+      "source_notes": "2026 Howard County DHCD MIHU 4-person cap is $117,586 (80% of Howard County Median Income $146,983); minimum steady income $55,000. DHCD phone: 410-313-6318."
+    },
+    {
+      "program_id": "hoco-sdlp-homestarter",
+      "name": "Howard County Settlement Downpayment Loan Program (SDLP) — HomeStarter Tier",
+      "short_name": "HoCo SDLP ($40k)",
+      "jurisdiction": "Howard County",
+      "administering_agency": "Howard County Department of Housing and Community Development (DHCD)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 1000,
+        "max_usd": 40000,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": null,
+        "repayment_terms": "100% deferred payment ($0/month during occupancy); simple interest set 2.00% below the primary fixed mortgage rate; repaid only upon sale, transfer, refinance, or default.",
+        "calculation_notes": "Available to 4-person first-time buyer households at or below $106,800 (80% Baltimore-Columbia-Towson MSA HUD income limit) with demonstrated closing/down-payment need."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 106800,
+        "ami_percent_cap": 80,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 620,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": true,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "Howard County DHCD Homebuyer Education Program",
+          "MakingChange, Inc. (Columbia, MD)",
+          "CCCSMD (Columbia, MD)",
+          "Arundel Community Development Services (ACDS)",
+          "Neighborhood Housing Services (NHS) of Baltimore"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": 1000
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-partner-match",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "mutually_exclusive_with": [
+          "hoco-sdlp-homesteader"
+        ],
+        "notes": "Stacks directly with MIHU units, MMP 1st Time Advantage Direct (lowest MMP 1st mortgage rate), MMP 6000 + Partner Match (subject to lender CLTV and demonstrated need), and Fannie Mae HomeReady / Freddie Mac Home Possible Community Seconds."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Reserved by a Howard County SDLP-approved participating mortgage lender after primary loan approval and ratified purchase contract, subject to county fiscal-year funding availability."
+      },
+      "required_step_ids": [
+        "step-pull-credit-reports",
+        "step-check-mortgage-fico",
+        "step-build-income-tax-vault",
+        "step-verify-savings-reserves",
+        "step-enroll-hud-course",
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval",
+        "step-activate-lottery-sdlp-reservation"
+      ],
+      "official_url": "https://www.howardcountymd.gov/housing-community-development/settlement-downpayment-loan-program",
+      "source_notes": "Requires $1,000 minimum personal funds contribution, 1 month PITI post-closing reserve, and full 8-hour HUD certificate (6-hr workshop + 2-hr 1-on-1 counseling; online quiz alone is rejected)."
+    },
+    {
+      "program_id": "hoco-sdlp-homesteader",
+      "name": "Howard County Settlement Downpayment Loan Program (SDLP) — HomeSteader Tier",
+      "short_name": "HoCo SDLP ($25k)",
+      "jurisdiction": "Howard County",
+      "administering_agency": "Howard County Department of Housing and Community Development (DHCD)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 1000,
+        "max_usd": 25000,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": null,
+        "repayment_terms": "100% deferred payment ($0/month); simple interest set 2.00% below primary fixed mortgage rate; due on sale, transfer, refinance, or default.",
+        "calculation_notes": "Secondary tier for 4-person households earning $106,801 to $117,586 (>80% Baltimore MSA AMI up to 80% Howard County Median Income). At $90k-$100k, families qualify for the superior $40,000 HomeStarter tier instead."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": 106801,
+        "household_size_4_income_max_usd": 117586,
+        "ami_percent_cap": 80,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 620,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": true,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "Howard County DHCD Homebuyer Education Program",
+          "MakingChange, Inc. (Columbia, MD)",
+          "CCCSMD (Columbia, MD)"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": 1000
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-partner-match"
+        ],
+        "mutually_exclusive_with": [
+          "hoco-sdlp-homestarter"
+        ],
+        "notes": "Included to show the $106,800 income cliff: staying at $90,000-$100,000 preserves an extra $15,000 in county assistance ($40k HomeStarter vs. $25k HomeSteader)."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Rolling reservation through SDLP-approved primary lender upon ratified contract."
+      },
+      "required_step_ids": [
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval"
+      ],
+      "official_url": "https://www.howardcountymd.gov/housing-community-development/settlement-downpayment-loan-program",
+      "source_notes": "DreamMaker ($15,000 max) also exists above $117,586 up to $146,983 (100% Howard County Median Income)."
+    },
+    {
+      "program_id": "mmp-1st-time-advantage-direct",
+      "name": "Maryland Mortgage Program (MMP) — 1st Time Advantage Direct",
+      "short_name": "MMP Direct",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "below_market_mortgage",
+      "benefit_range": {
+        "min_usd": 0,
+        "max_usd": 0,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": null,
+        "repayment_terms": "30-year fixed-rate tax-exempt bond first mortgage featuring MMP's lowest available interest rate; no state second lien.",
+        "calculation_notes": "Designed specifically for first-time buyers bringing external down-payment assistance such as Howard County's $40,000 SDLP HomeStarter loan."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 161873,
+        "ami_percent_cap": null,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 640,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": true,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies",
+          "Howard County DHCD / MakingChange / CCCSMD",
+          "eHome America (with 1-on-1 counseling if stacking HoCo SDLP)"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "hoco-sdlp-homestarter",
+          "hoco-sdlp-homesteader"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-smartbuy-3",
+          "mmp-homestart",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Often produces a lower monthly mortgage payment than MMP DPA loans because it pairs MMP's lowest bond interest rate with Howard County's $40,000 SDLP subordinate loan."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Continuous daily rate-sheet reservations via MMP-approved lenders."
+      },
+      "required_step_ids": [
+        "step-check-mortgage-fico",
+        "step-build-income-tax-vault",
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/1stTimeAdvantage.aspx",
+      "source_notes": "Howard County 3+ person household cap is $161,873 and max acquisition cost is $782,118 per MMP Directive 2026-04 (effective June 24, 2026). Max DTI 45% for FICO 640-679 govt loans; up to 50% for FICO >=680 or AUS-approved conventional."
+    },
+    {
+      "program_id": "mmp-1st-time-advantage-6000",
+      "name": "Maryland Mortgage Program (MMP) — 1st Time Advantage 6000",
+      "short_name": "MMP $6,000 DPA",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 6000,
+        "max_usd": 6000,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": 0,
+        "repayment_terms": "0% interest deferred second mortgage ($0 monthly payment); due in full upon sale, refinance, transfer, or payoff of the first mortgage.",
+        "calculation_notes": "Fixed $6,000 state down payment and closing cost loan; only MMP first-time product eligible to add up to $2,500 in MMP Partner Match ($8,500 total at 0%)."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 161873,
+        "ami_percent_cap": null,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 640,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": true,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies",
+          "Howard County DHCD / MakingChange / CCCSMD",
+          "eHome America"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "hoco-sdlp-homestarter",
+          "hoco-sdlp-homesteader",
+          "mmp-partner-match"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-smartbuy-3",
+          "mmp-homestart",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Can pair with MMP Partner Match (+$2,500) and subordinate county assistance such as HoCo SDLP when combined liens do not exceed demonstrated closing/down-payment need and lender CLTV limits."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Rolling daily reservations via MMP-approved participating lenders."
+      },
+      "required_step_ids": [
+        "step-check-mortgage-fico",
+        "step-build-income-tax-vault",
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/1stTimeAdvantage.aspx",
+      "source_notes": "MMP compliance income counts all household occupants age 18+ regardless of whether they sign the mortgage note (excluding full-time undergraduate/high-school dependent students)."
+    },
+    {
+      "program_id": "mmp-1st-time-advantage-pct",
+      "name": "Maryland Mortgage Program (MMP) — 1st Time Advantage 3%, 4%, or 5% DPA",
+      "short_name": "MMP 3%-5% DPA",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 7500,
+        "max_usd": 21250,
+        "percent_of_purchase_price": 5,
+        "interest_rate_percent": 0,
+        "repayment_terms": "3%, 4%, or 5% of total first mortgage amount as a 0% interest deferred second lien; repaid on sale, refinance, transfer, or first-mortgage payoff.",
+        "calculation_notes": "Across a $250,000 MIHU unit (3% = $7,500) up to a $425,000 purchase (5% = $21,250). Higher percentage DPA tiers carry a moderately higher first-mortgage interest rate."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 161873,
+        "ami_percent_cap": null,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 640,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": true,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies",
+          "Howard County DHCD / MakingChange / CCCSMD",
+          "eHome America"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-smartbuy-3",
+          "mmp-homestart",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Reliable state-only fallback if Howard County SDLP fiscal-year funds are temporarily exhausted when you go under contract."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Rolling daily reservations via MMP-approved lenders."
+      },
+      "required_step_ids": [
+        "step-check-mortgage-fico",
+        "step-build-income-tax-vault",
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/1stTimeAdvantage.aspx",
+      "source_notes": "Percentage is calculated on the total first mortgage amount."
+    },
+    {
+      "program_id": "mmp-flex-6000",
+      "name": "Maryland Mortgage Program (MMP) — Flex 6000 & Flex 3% Loans",
+      "short_name": "MMP Flex",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 6000,
+        "max_usd": 12750,
+        "percent_of_purchase_price": 3,
+        "interest_rate_percent": 0,
+        "repayment_terms": "$6,000 flat (Flex 6000) or 3% of first mortgage (Flex 3%) as a 0% interest deferred second lien due on sale, refinance, transfer, or payoff.",
+        "calculation_notes": "Open to repeat buyers (if no other real estate is owned at closing). Carries a higher first-mortgage rate than 1st Time Advantage, so true first-time buyers should choose 1st Time Advantage unless one spouse owned a home within the last 3 years."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 161873,
+        "ami_percent_cap": null,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 640,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": false,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies",
+          "eHome America"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "mmp-partner-match"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-smartbuy-3",
+          "mmp-homestart",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Flex 6000 is eligible for MMP Partner Match (+$2,500). Primarily useful only if one adult owned a principal residence within the last 3 years (disqualifying household from tax-exempt bond 1st Time Advantage)."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Rolling daily reservations via MMP-approved lenders."
+      },
+      "required_step_ids": [
+        "step-check-mortgage-fico",
+        "step-complete-hud-counseling",
+        "step-get-dual-lender-preapproval"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/FlexLoans.aspx",
+      "source_notes": "Updated active fixed product is Flex 6000 (replacing historic Flex 5000)."
+    },
+    {
+      "program_id": "mmp-partner-match",
+      "name": "Maryland Mortgage Program (MMP) — Partner Match",
+      "short_name": "Partner Match",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 1,
+        "max_usd": 2500,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": 0,
+        "repayment_terms": "Dollar-for-dollar match up to $2,500 added onto a 1st Time Advantage 6000 or Flex 6000 0% deferred second lien (up to $8,500 total at 0%).",
+        "calculation_notes": "Requires an eligible contribution from a participating employer (House Keys 4 Employees), builder, community organization, or local government partner."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 161873,
+        "ami_percent_cap": null,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 640,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": true,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies",
+          "Howard County DHCD / MakingChange / CCCSMD"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "hoco-sdlp-homestarter",
+          "hoco-sdlp-homesteader",
+          "mmp-1st-time-advantage-6000",
+          "mmp-flex-6000"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-pct",
+          "mmp-smartbuy-3",
+          "mmp-homestart",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Can only be attached to MMP 1st Time Advantage 6000 or MMP Flex 6000 via MMP Verification of Partner Contribution form."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Submitted by MMP lender alongside 1st Time Advantage 6000 reservation."
+      },
+      "required_step_ids": [
+        "step-get-dual-lender-preapproval",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/PartnerMatch.aspx",
+      "source_notes": "Matches dollar-for-dollar up to $2,500."
+    },
+    {
+      "program_id": "mmp-smartbuy-3",
+      "name": "Maryland SmartBuy 3.0 Student Loan Payoff Program",
+      "short_name": "SmartBuy 3.0",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "student_loan_payoff",
+      "benefit_range": {
+        "min_usd": 1000,
+        "max_usd": 25000,
+        "percent_of_purchase_price": 15,
+        "interest_rate_percent": 0,
+        "repayment_terms": "0% interest, $0 monthly payment unsecured second promissory note forgiven at 20% per year over 5 years of primary-residence occupancy (100% forgiven at year 5).",
+        "calculation_notes": "Up to 15% of purchase price (capped at $25,000). Must pay off 100% of at least one borrower's total remaining student debt at closing; can also stack with an extra $6,000 MMP 0% deferred DPA lien."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 161873,
+        "ami_percent_cap": null,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 720,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": false,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies",
+          "Howard County DHCD / MakingChange / CCCSMD",
+          "eHome America"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-homestart",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Requires 720+ FICO (on Joint loans, BOTH applicants need 720+ middle FICO; if one spouse is <720, applying Single with the 720+ spouse preserves SmartBuy 3.0!). Includes optional $6,000 MMP DPA add-on."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Rolling reservation through MMP-approved lenders."
+      },
+      "required_step_ids": [
+        "step-check-mortgage-fico",
+        "step-complete-hud-counseling",
+        "step-select-applicant-mode",
+        "step-get-dual-lender-preapproval",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/SmartBuy/default.aspx",
+      "source_notes": "Minimum $1,000 student debt up to $25,000 max (15% of purchase price); 5-year forgiveness."
+    },
+    {
+      "program_id": "mmp-homestart",
+      "name": "Maryland Mortgage Program (MMP) — HomeStart (50% AMI Tier)",
+      "short_name": "MMP HomeStart",
+      "jurisdiction": "Maryland State",
+      "administering_agency": "Maryland Department of Housing and Community Development (DHCD / CDA)",
+      "benefit_type": "deferred_loan",
+      "benefit_range": {
+        "min_usd": 12000,
+        "max_usd": 24000,
+        "percent_of_purchase_price": 6,
+        "interest_rate_percent": 0,
+        "repayment_terms": "6% of first mortgage amount as a 0% interest deferred second lien.",
+        "calculation_notes": "Restricted strictly to households at or below 50% AMI ($67,000 in Howard County). Ineligible for a $90k-$100k household in BOTH Joint and Single modes because MMP counts non-borrowing spouse income."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 67000,
+        "ami_percent_cap": 50,
+        "income_counting_rule": "all_household_adults_regardless_of_loan",
+        "min_credit_score": 640,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 45,
+        "max_purchase_price_usd": 782118,
+        "first_time_buyer_required": false,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "HUD-Approved Housing Counseling Agencies"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": null
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-smartbuy-3",
+          "gse-homeready-homepossible",
+          "gse-vlip-2500-grant"
+        ],
+        "notes": "Included as a negative-eligibility guardrail: dropping a spouse off the mortgage does NOT unlock MMP HomeStart because MMP Buyer's Affidavit counts all adult occupants 18+."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Rolling via MMP lenders for households <= $67,000 total household income."
+      },
+      "required_step_ids": [
+        "step-build-income-tax-vault"
+      ],
+      "official_url": "https://mmp.maryland.gov/Pages/1stTimeAdvantage.aspx",
+      "source_notes": "2026 50% AMI limit for Baltimore-Columbia-Towson MSA / Howard County is $67,000."
+    },
+    {
+      "program_id": "gse-homeready-homepossible",
+      "name": "Fannie Mae HomeReady & Freddie Mac Home Possible (80% AMI Conventional)",
+      "short_name": "HomeReady / Possible",
+      "jurisdiction": "Federal",
+      "administering_agency": "Fannie Mae / Freddie Mac (via SDLP-Approved Participating Lenders)",
+      "benefit_type": "below_market_mortgage",
+      "benefit_range": {
+        "min_usd": 0,
+        "max_usd": 0,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": null,
+        "repayment_terms": "3% minimum down payment conventional 30-year fixed mortgage with waived credit-score/LTV pricing adjustments (LLPAs) and reduced mortgage insurance.",
+        "calculation_notes": "Counts ONLY borrower qualifying income on the loan application (<= $107,200 80% AMI in Howard County) and accepts Howard County's $40,000 SDLP loan as a Community Seconds subordinate lien."
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 107200,
+        "ami_percent_cap": 80,
+        "income_counting_rule": "loan_applicants_only",
+        "min_credit_score": 620,
+        "credit_score_evaluation_rule": "lowest_middle_score_of_applicants",
+        "max_dti_percent": 50,
+        "max_purchase_price_usd": 806500,
+        "first_time_buyer_required": false,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "Howard County DHCD Homebuyer Education Program",
+          "MakingChange, Inc. (Columbia, MD)",
+          "CCCSMD (Columbia, MD)"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": 0
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "hoco-sdlp-homestarter",
+          "gse-vlip-2500-grant"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-smartbuy-3",
+          "mmp-homestart"
+        ],
+        "notes": "Essential option when middle FICO is 620-639 (below MMP's 640 floor) OR when applying as a Single Applicant earning <= $67,000 to unlock the extra $2,500 GSE VLIP grant on top of $40,000 HoCo SDLP."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": null,
+        "notes": "Available year-round through Howard County SDLP participating conventional lenders."
+      },
+      "required_step_ids": [
+        "step-check-mortgage-fico",
+        "step-complete-hud-counseling",
+        "step-select-applicant-mode",
+        "step-get-dual-lender-preapproval"
+      ],
+      "official_url": "https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/homeready-mortgage",
+      "source_notes": "2026 FHFA 80% AMI limit for Baltimore-Columbia-Towson MSA is $107,200 (80% of $134,000)."
+    },
+    {
+      "program_id": "gse-vlip-2500-grant",
+      "name": "Fannie Mae / Freddie Mac Very Low-Income Purchase (VLIP) $2,500 Grant Credit",
+      "short_name": "GSE $2,500 VLIP Grant",
+      "jurisdiction": "Federal",
+      "administering_agency": "Fannie Mae / Freddie Mac (HomeReady & Home Possible VLIP Credit)",
+      "benefit_type": "grant",
+      "benefit_range": {
+        "min_usd": 2500,
+        "max_usd": 2500,
+        "percent_of_purchase_price": null,
+        "interest_rate_percent": 0,
+        "repayment_terms": "100% non-repayable grant credit ($2,500) applied directly toward down payment, closing costs, or escrow reserves at settlement.",
+        "calculation_notes": "Unlocked ONLY when qualifying borrower income on the mortgage note (loan_applicants_only) is <= $67,000 (50% AMI). A $90k-$100k couple unlocks this ONLY by applying in Single Applicant mode with a borrower earning <= $67,000!"
+      },
+      "eligibility": {
+        "household_size_4_income_min_usd": null,
+        "household_size_4_income_max_usd": 67000,
+        "ami_percent_cap": 50,
+        "income_counting_rule": "loan_applicants_only",
+        "min_credit_score": 620,
+        "credit_score_evaluation_rule": "single_applicant_middle_score",
+        "max_dti_percent": 50,
+        "max_purchase_price_usd": 806500,
+        "first_time_buyer_required": false,
+        "homebuyer_education_required": true,
+        "approved_counseling_agencies": [
+          "Howard County DHCD Homebuyer Education Program",
+          "MakingChange, Inc. (Columbia, MD)",
+          "CCCSMD (Columbia, MD)"
+        ],
+        "hoco_live_or_work_requirement": false,
+        "minimum_borrower_contribution_usd": 0
+      },
+      "stacking_rules": {
+        "stackable_with": [
+          "hoco-mihu",
+          "hoco-sdlp-homestarter",
+          "gse-homeready-homepossible"
+        ],
+        "mutually_exclusive_with": [
+          "mmp-1st-time-advantage-direct",
+          "mmp-1st-time-advantage-6000",
+          "mmp-1st-time-advantage-pct",
+          "mmp-flex-6000",
+          "mmp-partner-match",
+          "mmp-smartbuy-3",
+          "mmp-homestart"
+        ],
+        "notes": "Key Single-vs-Joint differentiator: stacks $2,500 free GSE grant + $40,000 HoCo SDLP HomeStarter + HoCo MIHU below-market unit price when the sole borrowing spouse earns <= $67,000."
+      },
+      "enrollment_schedule": {
+        "schedule_type": "rolling_first_come",
+        "quarterly_open_months": [],
+        "next_open_date": null,
+        "application_cutoff_date": "2027-02-28",
+        "notes": "FHFA VLIP $2,500 credit active through at least February 28, 2027 via HomeReady and Home Possible lenders."
+      },
+      "required_step_ids": [
+        "step-select-applicant-mode",
+        "step-get-dual-lender-preapproval",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "official_url": "https://sf.freddiemac.com/working-with-us/origination-underwriting/mortgage-products/home-possible",
+      "source_notes": "Evaluates only 1003 loan-application qualifying income against the $67,000 (50% of $134,000 MSA AMI) cap."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "scenario_id": "joint-90k-baseline-max",
+      "title": "Joint Application (Both Adults) — $90,000 Household Income",
+      "applicant_mode": "joint_both_adults",
+      "assumed_income_usd": 90000,
+      "assumed_credit_score_note": "Lender uses the LOWER of Adult 1 and Adult 2's middle FICO 2/4/5 scores (640+ needed for MMP; 620+ for MIHU/SDLP/HomeReady; 720+ by both spouses for SmartBuy 3.0).",
+      "eligible_program_ids": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible"
+      ],
+      "benefit_summary": {
+        "min_total_assistance_usd": 6000,
+        "max_total_assistance_usd": 48500,
+        "estimated_max_buying_power_usd": 385000
+      },
+      "pros": [
+        "Qualifies for the maximum $40,000 HoCo SDLP HomeStarter tier ($90,000 is $16,800 below the $106,800 cap) plus MIHU ($117,586 cap) and all MMP loans ($161,873 cap).",
+        "Combines both incomes for ~$385,000 max buying power, covering almost every new and resale MIHU townhome/condo plus entry-level HoCo resales.",
+        "Can stack MMP $6,000 + $2,500 Partner Match + up to $40,000 HoCo SDLP ($48,500 cash assistance) OR MMP Direct lowest interest rate + $40,000 SDLP."
+      ],
+      "cons": [
+        "Lowest-middle-score rule applies: if either spouse's middle FICO is below 640, the couple is blocked from MMP; below 620 blocks MIHU/SDLP pre-approval.",
+        "Both spouses' monthly debts (car loans, credit cards, student loans) count against total Debt-to-Income (DTI).",
+        "Ineligible for the $2,500 GSE VLIP 50%-AMI grant because $90,000 combined loan income exceeds $67,000."
+      ],
+      "plain_english_verdict": "Best default choice at $90k if both adults have 640+ middle FICO scores and manageable monthly debt: you already qualify for top-tier HoCo MIHU + $40k SDLP without dropping an income."
+    },
+    {
+      "scenario_id": "joint-100k-upper-band",
+      "title": "Joint Application (Both Adults) — $100,000 Household Income",
+      "applicant_mode": "joint_both_adults",
+      "assumed_income_usd": 100000,
+      "assumed_credit_score_note": "Lender uses the LOWER middle FICO 2/4/5 score between both spouses (640+ required for MMP; 620+ for MIHU/SDLP/HomeReady; 720+ for SmartBuy 3.0).",
+      "eligible_program_ids": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible"
+      ],
+      "benefit_summary": {
+        "min_total_assistance_usd": 6000,
+        "max_total_assistance_usd": 48500,
+        "estimated_max_buying_power_usd": 425000
+      },
+      "pros": [
+        "Zero benefit cliff between $90k and $100k: $100,000 for a Family of 4 stays safely under the $106,800 HoCo SDLP $40k cap and $107,200 HomeReady 80% AMI cap.",
+        "Delivers maximum purchasing power (~$425,000), opening both upper-tier new-construction MIHU townhomes and non-MIHU Howard County condos/townhomes.",
+        "If both spouses have 720+ FICO and student loans, SmartBuy 3.0 can forgive up to $25,000 of student debt plus $6,000 MMP DPA."
+      ],
+      "cons": [
+        "Only $6,800 of headroom before the $106,800 SDLP HomeStarter cutoff — January overtime, bonuses, or raises above $106,800 drop SDLP from $40,000 to $25,000 (HomeSteader).",
+        "Still governed by the lower middle FICO score of the two spouses and combined monthly debt obligations."
+      ],
+      "plain_english_verdict": "Maximum buying power (~$425k) with zero loss of the $40k SDLP or MIHU tiers — just watch January raises/bonuses so total household income stays at or below $106,800."
+    },
+    {
+      "scenario_id": "single-adult-1-primary-earner",
+      "title": "Single Applicant (Adult 1 Only — $62k of $95k Household)",
+      "applicant_mode": "single_adult_1",
+      "assumed_income_usd": 62000,
+      "assumed_credit_score_note": "Lender evaluates ONLY Adult 1's middle FICO 2/4/5 score (`single_applicant_middle_score`). Adult 2's credit score and sole-name debts are completely excluded from the mortgage.",
+      "eligible_program_ids": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible",
+        "gse-vlip-2500-grant"
+      ],
+      "benefit_summary": {
+        "min_total_assistance_usd": 8500,
+        "max_total_assistance_usd": 48500,
+        "estimated_max_buying_power_usd": 285000
+      },
+      "pros": [
+        "UNLOCKS the free $2,500 GSE VLIP grant on HomeReady/Home Possible because borrower-only loan income ($62,000) is <= $67,000 (50% AMI), stacking to $42,500 with HoCo SDLP ($40k)!",
+        "Bypasses Adult 2's lower credit score (rescuing 640+ MMP or 720+ SmartBuy 3.0 eligibility if Adult 2 is <640 or <720) and drops Adult 2's solo car/student/card debts from DTI.",
+        "Keeps full HoCo MIHU and $40,000 SDLP HomeStarter eligibility because total 4-person household income ($95,000) is still between $55,000 and $106,800."
+      ],
+      "cons": [
+        "Drops max buying power from ~$405k (Joint at $95k) to ~$285k ($245k mortgage + $40k SDLP), pricing out open-market HoCo homes (~$475k+) and focusing strictly on MIHU condos/townhomes.",
+        "Does NOT unlock MMP HomeStart (6% DPA) because Maryland MMP still counts non-borrowing Adult 2's income toward its $67,000 household cap."
+      ],
+      "plain_english_verdict": "Winning move if Adult 2 has a <640/<720 FICO or high solo debt, OR if targeting a ~$220k-$285k MIHU unit where Adult 1's <=$67k income unlocks an extra $2,500 free VLIP grant."
+    },
+    {
+      "scenario_id": "single-adult-2-secondary-earner",
+      "title": "Single Applicant (Adult 2 Only — $33k of $95k Household)",
+      "applicant_mode": "single_adult_2",
+      "assumed_income_usd": 33000,
+      "assumed_credit_score_note": "Lender evaluates ONLY Adult 2's middle FICO 2/4/5 score. Adult 1's credit score and solo debts are excluded from mortgage underwriting, though Adult 1's income still counts for county/MMP caps.",
+      "eligible_program_ids": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "gse-homeready-homepossible",
+        "gse-vlip-2500-grant"
+      ],
+      "benefit_summary": {
+        "min_total_assistance_usd": 8500,
+        "max_total_assistance_usd": 42500,
+        "estimated_max_buying_power_usd": 175000
+      },
+      "pros": [
+        "Qualifies for the $2,500 GSE VLIP grant ($33,000 <= $67,000) plus $40,000 HoCo SDLP HomeStarter (since $95,000 household total is <= $106,800).",
+        "Emergency path if Adult 1 has active credit barriers (<620 FICO or recent collections) while Adult 2 has clean 640+ credit and near-zero debt."
+      ],
+      "cons": [
+        "Severe buying-power bottleneck: $33,000 solo income supports only ~$135k mortgage (~$175k total with $40k SDLP), falling short of almost all HoCo listings except rare lower-priced resale MIHU condos.",
+        "Only practical for standard MIHU townhomes if the household split is nearly equal (e.g., Adult 2 earns $46k-$50k, lifting total buying power with $40k SDLP to ~$235k-$250k)."
+      ],
+      "plain_english_verdict": "Caution: at a $33k secondary income, max loan size (~$175k even with $40k SDLP) is too tight for most homes; repair Adult 1's credit to 620-640+ for Joint unless split is ~$48k/$47k."
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "phase-foundation",
+      "order": 1,
+      "title": "Credit & Paperwork Foundation",
+      "button_label": "Foundation",
+      "target_start_days_before_deadline": 48,
+      "target_end_days_before_deadline": 35,
+      "short_summary": "Pull official tri-bureau credit reports, check mortgage FICO 2/4/5 scores, and assemble your 4-person household tax, income, and savings vault."
+    },
+    {
+      "phase_id": "phase-education",
+      "order": 2,
+      "title": "HUD Education & MIHU Orientation",
+      "button_label": "Education",
+      "target_start_days_before_deadline": 32,
+      "target_end_days_before_deadline": 18,
+      "short_summary": "Complete the mandatory 8-hour HUD homebuyer class + 1-on-1 counseling session and Howard County's free MIHU Orientation Workshop."
+    },
+    {
+      "phase_id": "phase-preapproval",
+      "order": 3,
+      "title": "Scenario Choice & Dual Pre-Approval",
+      "button_label": "Preapproval",
+      "target_start_days_before_deadline": 18,
+      "target_end_days_before_deadline": 10,
+      "short_summary": "Lock in Joint vs. Single applicant mode, add January W-2/paystub updates, and secure pre-approval from a dual MMP + HoCo SDLP lender."
+    },
+    {
+      "phase_id": "phase-enrollment",
+      "order": 4,
+      "title": "January Enrollment & Grant Lock-In",
+      "button_label": "Enrollment",
+      "target_start_days_before_deadline": 10,
+      "target_end_days_before_deadline": 0,
+      "short_summary": "Finalize your optimal County + State DPA stack and submit your complete Q1 Howard County MIHU application before the January cutoff."
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "step-pull-credit-reports",
+      "phase_id": "phase-foundation",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 1,
+      "title": "Pull free Equifax, Experian, and TransUnion credit reports",
+      "one_word_action": "Check",
+      "plain_english_summary": "Download official free credit reports for both adults to spot errors, collections, or high card balances before any mortgage lender runs a hard inquiry.",
+      "is_parallelizable": true,
+      "depends_on": [],
+      "unlock_instructions": "Unlocked from Day 1 — no prerequisites required.",
+      "how_to_complete": [
+        {
+          "instruction": "Go to AnnualCreditReport.com (the only federally authorized free site) and request all three bureau reports — Equifax, Experian, and TransUnion — for Adult 1 and Adult 2.",
+          "resource_label": "AnnualCreditReport.com (Free Weekly Reports)",
+          "resource_url": "https://www.annualcreditreport.com",
+          "tip": "Free weekly online reports require $0 and no credit card, and pulling your own report is a soft inquiry that will never lower your score."
+        },
+        {
+          "instruction": "Save all 6 PDFs in a dedicated folder using clear names such as Adult1_Equifax_Dec2026.pdf through Adult2_TransUnion_Dec2026.pdf.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Your HUD housing counselor will review these PDFs with you during your 1-on-1 session."
+        },
+        {
+          "instruction": "Scan every report for medical/utility collections, wrong late payments, or credit cards above 30% of their credit limit; pay revolving balances below 10%-30% immediately so lower balances report before mid-January.",
+          "resource_label": "CFPB Credit Report Error Dispute Guide",
+          "resource_url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+          "tip": "Do NOT open new credit cards, finance furniture/cars, or close old zero-balance credit cards between now and settlement."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Equifax, Experian & TransUnion Credit Report PDFs (Both Adults)",
+          "how_to_get_it": "Download directly as PDFs after identity verification at AnnualCreditReport.com.",
+          "official_url": "https://www.annualcreditreport.com",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 45,
+        "estimated_duration_days": 2,
+        "is_hard_deadline": false,
+        "deadline_note": "Target Dec 17, 2026 so any credit card paydowns update on statement cycles before your January lender pull."
+      },
+      "applies_to_programs": [
+        "ALL"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "All 3 bureau credit report PDFs are saved for Adult 1 and Adult 2, and any revolving card balances above 30% utilization are identified."
+    },
+    {
+      "step_id": "step-check-mortgage-fico",
+      "phase_id": "phase-foundation",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 2,
+      "title": "Verify classic mortgage FICO 2, 4, and 5 middle scores",
+      "one_word_action": "Verify",
+      "plain_english_summary": "Credit Karma and bank apps show VantageScore or FICO 8, not mortgage scores. Check each adult's FICO 2, 4, and 5 middle score against the 620, 640, and 720 grant cutoffs.",
+      "is_parallelizable": true,
+      "depends_on": [
+        "step-pull-credit-reports"
+      ],
+      "unlock_instructions": "Pull and save your free tri-bureau credit reports at AnnualCreditReport.com first so you know your credit files are accurate before checking numeric FICO 2/4/5 scores.",
+      "how_to_complete": [
+        {
+          "instruction": "Obtain each adult's three Classic Mortgage FICO scores — Experian FICO Score 2, TransUnion FICO Score 4, and Equifax FICO Score 5 — via a one-time myFICO 3-Bureau report or a HUD housing counselor soft pull.",
+          "resource_label": "myFICO Mortgage Score Overview",
+          "resource_url": "https://www.myfico.com/credit-education/credit-scores/fico-score-versions",
+          "tip": "Cancel any recurring monitoring trial right after recording your three mortgage FICO numbers."
+        },
+        {
+          "instruction": "Find each adult's MIDDLE score (drop the highest and lowest of their 3 scores). Example: 710 / 685 / 660 gives a middle score of 685.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "On a Joint application, the lender MUST use the LOWER of the two adults' middle scores!"
+        },
+        {
+          "instruction": "Compare scores against Howard County & Maryland thresholds: 620+ unlocks HoCo MIHU, HoCo SDLP ($40k), and HomeReady/Possible; 640+ unlocks Maryland Mortgage Program (MMP); 720+ unlocks SmartBuy 3.0 student debt payoff.",
+          "resource_label": "Maryland Mortgage Program Eligibility Rules",
+          "resource_url": "https://mmp.maryland.gov/Pages/Eligibility.aspx",
+          "tip": "If one adult is below 640 (or 620), flag Single Applicant mode for Phase 3."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Written FICO Score 2, 4, and 5 Worksheet (Adult 1 & Adult 2)",
+          "how_to_get_it": "Record the 3 mortgage FICO scores and middle score for each adult from myFICO or your HUD counseling intake soft-pull.",
+          "official_url": "https://www.myfico.com",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 41,
+        "estimated_duration_days": 2,
+        "is_hard_deadline": false,
+        "deadline_note": "Target Dec 21, 2026 so you have 30 days to boost a borderline 610-639 middle score if needed."
+      },
+      "applies_to_programs": [
+        "ALL"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Exact middle mortgage FICO score recorded for Adult 1 and Adult 2, along with the lower joint middle score."
+    },
+    {
+      "step_id": "step-build-income-tax-vault",
+      "phase_id": "phase-foundation",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 3,
+      "title": "Assemble 2-year tax returns, W-2s, paystubs, and family IDs",
+      "one_word_action": "Gather",
+      "plain_english_summary": "Howard County MIHU, SDLP, and Maryland MMP count gross income from ALL household adults age 18+, even if only one spouse goes on the mortgage loan.",
+      "is_parallelizable": true,
+      "depends_on": [],
+      "unlock_instructions": "Unlocked from Day 1 — start gathering income and identity files immediately alongside your credit report check.",
+      "how_to_complete": [
+        {
+          "instruction": "Collect signed federal IRS Form 1040 tax returns (all pages and schedules) and all W-2 / 1099 forms for the last 2 filed tax years (2024 and 2025) for BOTH adults.",
+          "resource_label": "IRS Free Tax Return Transcripts Portal",
+          "resource_url": "https://www.irs.gov/individuals/get-transcript",
+          "tip": "If you cannot find a copy of your Form 1040, download a free Return Transcript as a PDF from IRS.gov in 10 minutes."
+        },
+        {
+          "instruction": "Download the most recent 60 consecutive days of paystubs for EVERY working adult age 18+ living in your household, ensuring year-to-date (YTD) gross pay and employer address are visible.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Even if Adult 2 will NOT be on the mortgage loan, you MUST still collect Adult 2's paystubs and W-2s for HoCo MIHU, SDLP, and MMP household compliance."
+        },
+        {
+          "instruction": "Scan unexpired government photo IDs and Social Security cards for both adults, plus birth certificates (or dependent tax/school records) for your 2 children to verify your 4-person household size ($106,800 SDLP / $117,586 MIHU caps).",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "If either adult has student loans, also download official loan servicer payoff statements showing current balance and monthly IDR/standard payment."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Last 2 Years Federal Tax Returns (IRS Form 1040 + Schedules) & W-2s",
+          "how_to_get_it": "Export from your tax software/preparer or download free IRS Return & Wage Transcripts online.",
+          "official_url": "https://www.irs.gov/individuals/get-transcript",
+          "cost_usd": 0
+        },
+        {
+          "document_name": "60 Consecutive Days of Paystubs (All Working Adults 18+)",
+          "how_to_get_it": "Download official PDF paystubs from each employer's payroll portal (ADP, Workday, Gusto, Paychex).",
+          "official_url": null,
+          "cost_usd": 0
+        },
+        {
+          "document_name": "Photo IDs, Social Security Cards & Children's Birth/Dependency Records",
+          "how_to_get_it": "Clear PDF scans of driver's licenses/passports, SSN cards, and birth certificates confirming 4-person household size.",
+          "official_url": null,
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 38,
+        "estimated_duration_days": 5,
+        "is_hard_deadline": false,
+        "deadline_note": "Target Dec 24, 2026 so your files are ready for HUD 1-on-1 counseling intake."
+      },
+      "applies_to_programs": [
+        "ALL"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "2 years of 1040s + W-2s, 60 days of paystubs for both adults, and IDs/household-size proofs are saved as clean PDFs."
+    },
+    {
+      "step_id": "step-verify-savings-reserves",
+      "phase_id": "phase-foundation",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 4,
+      "title": "Download 3 months bank statements and verify SDLP cash reserve",
+      "one_word_action": "Gather",
+      "plain_english_summary": "Howard County's $40,000 SDLP loan requires at least $1,000 of your own money toward closing PLUS 1 month of estimated mortgage payment left in savings.",
+      "is_parallelizable": true,
+      "depends_on": [],
+      "unlock_instructions": "Unlocked from Day 1 — can be completed in parallel with credit and tax gathering.",
+      "how_to_complete": [
+        {
+          "instruction": "Download the last 3 consecutive monthly PDF bank statements for every checking, savings, money market, and retirement (401k/IRA) account — including ALL numbered pages (even intentionally blank pages).",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Never use mobile app screenshots or transaction CSVs; underwriters and Howard County DHCD reject incomplete statements."
+        },
+        {
+          "instruction": "Confirm you have at least $3,200-$3,800 in seasoned liquid savings: $1,000 minimum borrower contribution + ~1 month PITI reserve (~$2,200-$2,800) left untouched after closing.",
+          "resource_label": "Howard County SDLP Program Guidelines",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/settlement-downpayment-loan-program",
+          "tip": "Also note SDLP's Demonstrated Need rule: buyers with excessive liquid cash who do not need down-payment help do not qualify for SDLP."
+        },
+        {
+          "instruction": "Avoid any cash deposits, Zelle/Venmo transfers, or unsourced money movements; document any non-payroll deposit >$500 with a brief signed explanation and receipt.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "If relatives plan to help with a gift, wait to transfer funds until your lender provides an official Gift Letter template."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "3 Months Official Bank & Retirement Statements (All Pages PDF)",
+          "how_to_get_it": "Download monthly e-statements from your bank/credit union web portal (not mobile screenshots).",
+          "official_url": null,
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 35,
+        "estimated_duration_days": 4,
+        "is_hard_deadline": false,
+        "deadline_note": "Target Dec 27, 2026 to keep December and January bank statements clean of unsourced transfers."
+      },
+      "applies_to_programs": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "hoco-sdlp-homesteader",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "gse-homeready-homepossible"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "3 months of complete all-page PDF statements saved and $1,000 contribution + 1 month PITI reserve verified."
+    },
+    {
+      "step_id": "step-gather-hoco-priority-docs",
+      "phase_id": "phase-foundation",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 5,
+      "title": "Collect Howard County live/work proofs and 12-month rent history",
+      "one_word_action": "Gather",
+      "plain_english_summary": "Living in Howard County, working in Howard County, and being a first-time buyer award statutory lottery priority points that move you ahead for MIHU homes.",
+      "is_parallelizable": true,
+      "depends_on": [
+        "step-build-income-tax-vault"
+      ],
+      "unlock_instructions": "Complete your core income, tax, and ID vault first so your current residential address and employer paystubs are already organized.",
+      "how_to_complete": [
+        {
+          "instruction": "Save your current signed lease agreement plus a recent utility bill (BGE, Howard County water, or internet) if you currently live in Howard County.",
+          "resource_label": "Howard County MIHU Priority Point Rules",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+          "tip": "Out-of-county buyers can still apply for MIHU, but documenting HoCo residency and/or HoCo employment earns crucial lottery priority points under County Code Section 13.406."
+        },
+        {
+          "instruction": "If either adult physically works in Howard County, save an HR employment verification letter or paystub explicitly displaying the Howard County workplace street address.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Corporate headquarters out-of-state on a W-2 will not show local employment unless HR confirms your Howard County work location."
+        },
+        {
+          "instruction": "Export your 12-month online rent payment ledger (or 12 canceled rent checks) and record your landlord/property manager's name, phone, and email.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "On-time rent history strengthens underwriting, especially on Single Applicant files."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Current Signed Lease & Utility Bill (Residency / Rent Proof)",
+          "how_to_get_it": "Download lease PDF and 12-month payment ledger from your apartment portal or request from your landlord.",
+          "official_url": null,
+          "cost_usd": 0
+        },
+        {
+          "document_name": "Howard County Workplace Verification Letter (If Working in HoCo)",
+          "how_to_get_it": "Request a 1-page letterhead statement from HR confirming your physical work site address inside Howard County.",
+          "official_url": null,
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 35,
+        "estimated_duration_days": 3,
+        "is_hard_deadline": false,
+        "deadline_note": "Target Dec 27, 2026 well ahead of the January MIHU open enrollment window."
+      },
+      "applies_to_programs": [
+        "hoco-mihu"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Current lease, 12-month rent ledger, and any applicable Howard County residency/workplace priority proofs are saved as PDFs."
+    },
+    {
+      "step_id": "step-enroll-hud-course",
+      "phase_id": "phase-education",
+      "lane_id": "lane-counselor",
+      "order_in_phase": 1,
+      "title": "Complete 6-hour HUD-approved homebuyer education class",
+      "one_word_action": "Enroll",
+      "plain_english_summary": "Take a class accepted by BOTH Howard County SDLP and Maryland MMP — do not take a quick online quiz without HUD agency affiliation, or SDLP will reject it.",
+      "is_parallelizable": true,
+      "depends_on": [
+        "step-pull-credit-reports"
+      ],
+      "unlock_instructions": "Pull your free credit reports at AnnualCreditReport.com first so you are ready for the credit & budgeting modules in your HUD course.",
+      "how_to_complete": [
+        {
+          "instruction": "Option A ($0 Free): Call Howard County DHCD (410-313-6318) or MakingChange in Columbia, MD (443-518-7647) to register for the next free 6-hour Saturday Homebuyer Education Workshop.",
+          "resource_label": "Howard County DHCD Homebuyer Education",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/homebuyer-education",
+          "tip": "Free Saturday seats fill 2-3 weeks in advance; if January workshop seats are full, immediately use Option B so you never miss the Jan 31 deadline."
+        },
+        {
+          "instruction": "Option B ($99 Fast-Track Online): Register on eHome America selecting a local HUD-approved counseling partner — MakingChange (Columbia, MD), CCCSMD (Columbia, MD), or NHS of Baltimore — and finish the self-paced 6-hour course over 1-2 evenings.",
+          "resource_label": "MakingChange Center (Columbia, MD HUD Agency)",
+          "resource_url": "https://www.makingchangecenter.org",
+          "tip": "WARNING: Free Fannie Mae HomeView alone satisfies MMP, NOT Howard County's $40,000 SDLP loan. Choosing MakingChange or CCCSMD + 1-on-1 counseling satisfies ALL county, state, and federal programs with one certificate!"
+        },
+        {
+          "instruction": "Ensure every adult who will be a borrower on the mortgage completes the course modules and saves the course completion confirmation.",
+          "resource_label": "CCCSMD HUD Housing Counseling (Columbia Office)",
+          "resource_url": "https://www.cccsmd.org",
+          "tip": "Your final HUD certificate is issued only after you also complete Step 8 (the 2-hour 1-on-1 counselor session)."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "6-Hour HUD Workshop / eHome America Module Completion Receipt",
+          "how_to_get_it": "Issued automatically upon completing the Howard County/MakingChange Saturday class or eHome America online modules.",
+          "official_url": "https://www.howardcountymd.gov/housing-community-development/homebuyer-education",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 28,
+        "estimated_duration_days": 5,
+        "is_hard_deadline": false,
+        "deadline_note": "Finish by Jan 3, 2027 because scheduling the follow-up 1-on-1 HUD counselor appointment takes 7-10 business days."
+      },
+      "applies_to_programs": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "hoco-sdlp-homesteader",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible",
+        "gse-vlip-2500-grant"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "6-hour HUD education coursework completed with a Howard County-accepted HUD counseling agency (HoCo DHCD, MakingChange, CCCSMD, ACDS, or NHS Baltimore)."
+    },
+    {
+      "step_id": "step-attend-mihu-orientation",
+      "phase_id": "phase-education",
+      "lane_id": "lane-hoco-dhcd",
+      "order_in_phase": 2,
+      "title": "Attend Howard County DHCD free MIHU Orientation Workshop",
+      "one_word_action": "Enroll",
+      "plain_english_summary": "Attend Howard County DHCD's dedicated 1-to-2 hour MIHU briefing covering the January enrollment packet, lottery priority points, and resale price covenants.",
+      "is_parallelizable": true,
+      "depends_on": [],
+      "unlock_instructions": "Unlocked from Day 1 — register directly on Howard County DHCD's MIHU page.",
+      "how_to_complete": [
+        {
+          "instruction": "Visit the Howard County MIHU webpage (or call 410-313-6318 / email moderateincomehousing@howardcountymd.gov) to RSVP for the January Q1 virtual or in-person MIHU Homeownership Orientation Workshop.",
+          "resource_label": "Howard County MIHU Workshop & Enrollment Page",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+          "tip": "DHCD schedules orientation sessions right before and during the January open enrollment window."
+        },
+        {
+          "instruction": "Download the official Q1 January 2027 MIHU Homeownership Application Packet and checklist during the session, noting exact household income disclosure pages for all adults 18+.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Note: Howard County DHCD (9820 Patuxent Woods Dr, Suite 224) runs MIHU & SDLP — do not confuse with Howard County Housing Commission (which handles rental vouchers)."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "MIHU Orientation Confirmation & Blank Q1 January MIHU Application Packet",
+          "how_to_get_it": "Save email RSVP/attendance confirmation and download the current January application PDF from Howard County DHCD.",
+          "official_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 24,
+        "estimated_duration_days": 2,
+        "is_hard_deadline": false,
+        "deadline_note": "Complete by Jan 7, 2027 during the first week of the January enrollment window."
+      },
+      "applies_to_programs": [
+        "hoco-mihu"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Attended (or completed official recording/briefing for) Howard County's MIHU Orientation and downloaded the January 2027 MIHU application packet."
+    },
+    {
+      "step_id": "step-complete-hud-counseling",
+      "phase_id": "phase-education",
+      "lane_id": "lane-counselor",
+      "order_in_phase": 3,
+      "title": "Finish 2-hour 1-on-1 HUD counseling and get 8-hour certificate",
+      "one_word_action": "Book",
+      "plain_english_summary": "Meet 1-on-1 with your HUD housing counselor to review your household budget and receive the signed 8-hour certificate required by HoCo SDLP, MIHU, and MMP.",
+      "is_parallelizable": false,
+      "depends_on": [
+        "step-enroll-hud-course",
+        "step-build-income-tax-vault",
+        "step-verify-savings-reserves"
+      ],
+      "unlock_instructions": "Finish the 6-hour HUD class AND gather your 2-year tax/paystub vault plus 3-month bank statements first — the counselor requires those documents before scheduling your 1-on-1 certificate session.",
+      "how_to_complete": [
+        {
+          "instruction": "Submit your intake packet (paystubs, tax returns, bank statements, and monthly spending worksheet) to your HUD counseling agency (MakingChange: 443-518-7647 or CCCSMD: 800-642-2227) to book your 2-hour 1-on-1 appointment.",
+          "resource_label": "HUD Approved Housing Counseling Agency Locator",
+          "resource_url": "https://www.hud.gov/findacounselor",
+          "tip": "Book your slot immediately upon finishing the 6-hour class; January appointments fill quickly."
+        },
+        {
+          "instruction": "Ask the counselor to stress-test a sustainable monthly PITI + HOA/condo fee budget for a Family of 4 at $90k-$100k (keep condo/HOA fees in mind on MIHU units!).",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Verify your signed certificate explicitly lists 8 hours of HUD-approved homebuyer education + 1-on-1 counseling; it stays valid for 12 months."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Signed 8-Hour HUD Homebuyer Education & 1-on-1 Counseling Certificate",
+          "how_to_get_it": "Issued as a signed PDF by MakingChange, CCCSMD, HoCo DHCD partner agency, ACDS, or NHS Baltimore after your 1-on-1 session.",
+          "official_url": "https://www.makingchangecenter.org",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 18,
+        "estimated_duration_days": 7,
+        "is_hard_deadline": false,
+        "deadline_note": "Critical Path milestone: must have signed HUD certificate in hand by Jan 13, 2027 to avoid bottlenecking dual-lender pre-approval."
+      },
+      "applies_to_programs": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "hoco-sdlp-homesteader",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible",
+        "gse-vlip-2500-grant"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Signed 8-hour HUD Homebuyer Education & 1-on-1 Counseling Certificate PDF saved in your paperwork vault."
+    },
+    {
+      "step_id": "step-select-applicant-mode",
+      "phase_id": "phase-preapproval",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 1,
+      "title": "Decide Joint vs. Single applicant mode before lender hard pull",
+      "one_word_action": "Compare",
+      "plain_english_summary": "Use your actual FICO 2/4/5 middle scores, solo debts, and income split to choose Joint (max ~$385k-$425k power) vs. Single (credit shield + $2,500 VLIP grant if <=$67k).",
+      "is_parallelizable": true,
+      "depends_on": [
+        "step-check-mortgage-fico",
+        "step-build-income-tax-vault",
+        "step-verify-savings-reserves"
+      ],
+      "unlock_instructions": "Verify both adults' mortgage FICO 2/4/5 middle scores, 2-year income docs, and savings reserves first so you can accurately compare Joint vs. Single qualification.",
+      "how_to_complete": [
+        {
+          "instruction": "Choose JOINT (Both Adults) if BOTH middle FICO scores are >=640 (or >=720 for SmartBuy 3.0) and combined debts keep DTI <=45%: you keep full MIHU + $40,000 SDLP HomeStarter AND maximize buying power (~$385k-$425k).",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "At $90,000-$100,000 combined for a Family of 4, you are ALREADY below the $106,800 SDLP $40k cap and $117,586 MIHU cap — you do NOT need to drop a spouse to qualify for county programs!"
+        },
+        {
+          "instruction": "Choose SINGLE APPLICANT (Adult 1 or Adult 2 Only) if one spouse's middle FICO is <640 (or <720 when targeting SmartBuy 3.0), OR if one spouse has heavy solo debts, OR if you are buying a ~$220k-$285k MIHU unit and the sole borrower earns <=$67,000 (unlocking the extra $2,500 free GSE VLIP grant on HomeReady/Home Possible).",
+          "resource_label": "Freddie Mac Home Possible / VLIP Overview",
+          "resource_url": "https://sf.freddiemac.com/working-with-us/origination-underwriting/mortgage-products/home-possible",
+          "tip": "Remember: even on a Single mortgage application, non-borrowing spouse paystubs/tax returns are still disclosed on Howard County MIHU/SDLP and Maryland MMP compliance worksheets."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Monthly Debt & Income Split Comparison Sheet (Adult 1 vs. Adult 2)",
+          "how_to_get_it": "List gross annual income, middle FICO score, and monthly minimum debt payments for each adult side by side.",
+          "official_url": null,
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 16,
+        "estimated_duration_days": 2,
+        "is_hard_deadline": false,
+        "deadline_note": "Decide by Jan 15, 2027 before authorizing your mortgage lender's official credit pull."
+      },
+      "applies_to_programs": [
+        "ALL"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Applicant mode (`joint_both_adults`, `single_adult_1`, or `single_adult_2`) selected and ready to brief your dual-approved loan officer."
+    },
+    {
+      "step_id": "step-collect-january-w2-update",
+      "phase_id": "phase-preapproval",
+      "lane_id": "lane-homebuyer",
+      "order_in_phase": 2,
+      "title": "Add January 2027 paystubs and final 2026 W-2s to your vault",
+      "one_word_action": "Upload",
+      "plain_english_summary": "Because your deadline is January 31, both your lender and Howard County DHCD will ask for January 2027 paystubs and final 2026 year-end income documents.",
+      "is_parallelizable": true,
+      "depends_on": [
+        "step-build-income-tax-vault"
+      ],
+      "unlock_instructions": "Assemble your baseline 2-year tax return and paystub vault first, then add your newly issued January 2027 paystubs and 2026 W-2s.",
+      "how_to_complete": [
+        {
+          "instruction": "Download all January 2027 paystubs and final December 2026 year-end paystubs for BOTH working adults, plus 2026 W-2s as soon as your employers post them online in mid-to-late January.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Employers must issue 2026 W-2s by Jan 31; if an employer posts W-2s in the final week of January, your final Dec 2026 YTD paystub bridges lender pre-approval in mid-January."
+        },
+        {
+          "instruction": "Verify that annualized 2027 gross household income across all adults 18+ remains <= $106,800 (preserving the $40,000 SDLP HomeStarter tier) and <= $117,586 (MIHU 4-person cap).",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Also download your newly generated January 2027 monthly bank statement PDF to keep your 3-month statement window current."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Final 2026 Year-End Paystubs, 2026 W-2s & January 2027 Paystubs (All Adults 18+)",
+          "how_to_get_it": "Download from employer payroll portals as soon as January pay cycles run.",
+          "official_url": null,
+          "cost_usd": 0
+        },
+        {
+          "document_name": "January 2027 Bank Statement PDF (All Pages)",
+          "how_to_get_it": "Download from your bank portal once the January statement cycle closes.",
+          "official_url": null,
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 13,
+        "estimated_duration_days": 4,
+        "is_hard_deadline": false,
+        "deadline_note": "Complete by Jan 18, 2027 right before submitting your full file to your dual-approved lender."
+      },
+      "applies_to_programs": [
+        "ALL"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Final 2026 YTD paystubs/W-2s and January 2027 paystubs + bank statements are added to the vault, confirming household income remains <= $106,800."
+    },
+    {
+      "step_id": "step-get-dual-lender-preapproval",
+      "phase_id": "phase-preapproval",
+      "lane_id": "lane-lender",
+      "order_in_phase": 3,
+      "title": "Secure pre-approval from a dual MMP + Howard County SDLP lender",
+      "one_word_action": "Apply",
+      "plain_english_summary": "Not every bank can reserve Howard County SDLP or Maryland MMP funds. Pick a loan officer approved on BOTH lists so you never have to restart underwriting.",
+      "is_parallelizable": false,
+      "depends_on": [
+        "step-select-applicant-mode",
+        "step-complete-hud-counseling",
+        "step-collect-january-w2-update"
+      ],
+      "unlock_instructions": "Finish your 8-hour HUD counseling certificate, decide Joint vs. Single mode, and add your January income updates first so your loan officer can issue a fully underwritten pre-approval in one pass.",
+      "how_to_complete": [
+        {
+          "instruction": "Cross-check the Howard County SDLP Participating Lender list against the Maryland Mortgage Program (MMP) Approved Lender directory and pick 2 dual-approved loan officers to interview.",
+          "resource_label": "Maryland Mortgage Program Approved Lender Directory",
+          "resource_url": "https://mmp.maryland.gov/Pages/Find-A-Lender.aspx",
+          "tip": "Ask each loan officer directly: 'Have you closed a Howard County MIHU + $40,000 SDLP HomeStarter loan in the last 12 months?' — choose the one who says yes."
+        },
+        {
+          "instruction": "Submit your vault in your chosen Applicant Mode (Joint vs. Single) within a single 14-day window (multiple mortgage pulls within 14-45 days count as ONE inquiry on FICO 2/4/5!).",
+          "resource_label": "Howard County SDLP Participating Lenders Page",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/settlement-downpayment-loan-program",
+          "tip": "If applying in Single Applicant mode, explicitly instruct the loan officer NOT to pull the non-borrowing spouse's credit report."
+        },
+        {
+          "instruction": "Obtain a formal written fixed-rate Pre-Approval Letter confirming your maximum purchase price, DTI <=45%, and eligibility for MIHU, SDLP HomeStarter ($40k), and MMP / HomeReady.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Adjustable-rate (ARM) and interest-only loans are strictly prohibited by both MIHU and SDLP."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Written Fixed-Rate Mortgage Pre-Approval Letter (Dual MMP + SDLP Lender)",
+          "how_to_get_it": "Issued as a signed PDF by an approved participating mortgage loan officer after reviewing your credit, income, assets, and HUD certificate.",
+          "official_url": "https://mmp.maryland.gov/Pages/Find-A-Lender.aspx",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 10,
+        "estimated_duration_days": 6,
+        "is_hard_deadline": false,
+        "deadline_note": "Critical Path milestone: secure written pre-approval by Thursday, Jan 21, 2027 (8 days before Friday Jan 29 MIHU packet submission)."
+      },
+      "applies_to_programs": [
+        "hoco-mihu",
+        "hoco-sdlp-homestarter",
+        "hoco-sdlp-homesteader",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-flex-6000",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible",
+        "gse-vlip-2500-grant"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Signed fixed-rate Pre-Approval Letter in hand from a lender verified on both Howard County SDLP and Maryland MMP participating lender lists."
+    },
+    {
+      "step_id": "step-confirm-mmp-dpa-stack",
+      "phase_id": "phase-enrollment",
+      "lane_id": "lane-md-mmp",
+      "order_in_phase": 1,
+      "title": "Compare and lock your County + State grant stacking worksheet",
+      "one_word_action": "Review",
+      "plain_english_summary": "Have your dual-approved lender run side-by-side monthly payment sheets comparing your top stacking combos (SDLP $40k + MMP Direct vs. MMP $6k/Partner Match vs. HomeReady + $2.5k VLIP).",
+      "is_parallelizable": true,
+      "depends_on": [
+        "step-get-dual-lender-preapproval"
+      ],
+      "unlock_instructions": "Obtain your written pre-approval from a dual MMP + HoCo SDLP lender first so your loan officer can price exact daily MMP and HomeReady rate sheets for your credit tier.",
+      "how_to_complete": [
+        {
+          "instruction": "Compare Stack A (MMP 1st Time Advantage Direct + $40,000 HoCo SDLP HomeStarter) vs. Stack B (MMP 1st Time Advantage 6000 + $2,500 Partner Match + HoCo SDLP up to closing/down-payment need) vs. Stack C (HomeReady/Home Possible + $40,000 HoCo SDLP + $2,500 VLIP grant if Single borrower <=$67k).",
+          "resource_label": "MMP Today's Interest Rates & Product Comparison",
+          "resource_url": "https://mmp.maryland.gov/Lenders/Pages/Interest-Rates.aspx",
+          "tip": "If both borrowers have 720+ FICO and student loans <=$25,000 (15% of purchase price), also compare Stack D: Maryland SmartBuy 3.0 (5-year forgivable student debt payoff + $6,000 MMP DPA)."
+        },
+        {
+          "instruction": "Check whether either adult's employer participates in MMP House Keys 4 Employees (or local partner match) to unlock the extra $2,500 0% MMP Partner Match.",
+          "resource_label": "MMP Partner Match Directory",
+          "resource_url": "https://mmp.maryland.gov/Pages/PartnerMatch.aspx",
+          "tip": "Keep MMP 1st Time Advantage 3%/4%/5% DPA marked as your instant backup stack in case county SDLP funds temporarily pause mid-year."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Side-by-Side Loan Estimate & DPA Stacking Worksheet",
+          "how_to_get_it": "Provided by your dual-approved loan officer showing cash-to-close ($1,000 min) and total monthly PITI + HOA for your top 2 loan stacks.",
+          "official_url": "https://mmp.maryland.gov/Pages/1stTimeAdvantage.aspx",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 6,
+        "estimated_duration_days": 3,
+        "is_hard_deadline": false,
+        "deadline_note": "Complete by Jan 25, 2027 so your financing structure is 100% settled before entering property lotteries."
+      },
+      "applies_to_programs": [
+        "hoco-sdlp-homestarter",
+        "mmp-1st-time-advantage-direct",
+        "mmp-1st-time-advantage-6000",
+        "mmp-1st-time-advantage-pct",
+        "mmp-partner-match",
+        "mmp-smartbuy-3",
+        "gse-homeready-homepossible",
+        "gse-vlip-2500-grant"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Primary and backup County + State loan stacks selected with verified cash-to-close and monthly payment figures."
+    },
+    {
+      "step_id": "step-submit-mihu-january-packet",
+      "phase_id": "phase-enrollment",
+      "lane_id": "lane-hoco-dhcd",
+      "order_in_phase": 2,
+      "title": "Submit complete Q1 MIHU enrollment packet to Howard County DHCD",
+      "one_word_action": "Submit",
+      "plain_english_summary": "Submit your signed January Q1 MIHU Homeownership Application Packet with all adult income docs, live/work proofs, HUD certificate, and pre-approval before the January window closes.",
+      "is_parallelizable": false,
+      "depends_on": [
+        "step-attend-mihu-orientation",
+        "step-gather-hoco-priority-docs",
+        "step-get-dual-lender-preapproval"
+      ],
+      "unlock_instructions": "Complete the MIHU Orientation Workshop, gather your Howard County live/work priority proofs, and secure your dual-lender Pre-Approval Letter (which also requires your HUD certificate and January income docs) before submitting your Q1 MIHU application packet.",
+      "how_to_complete": [
+        {
+          "instruction": "Complete every page of the January 2027 Howard County MIHU Homeownership Application, listing all 4 household members and disclosing gross income for ALL adults age 18+ regardless of whether your mortgage pre-approval is Joint or Single.",
+          "resource_label": "Howard County MIHU Application Portal",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+          "tip": "Incomplete packets are rejected until the April 2027 quarterly window — double-check every signature line and attachment!"
+        },
+        {
+          "instruction": "Attach copies (never your only originals) of 2 years tax returns/W-2s, 60 days paystubs (including Jan 2027), 3 months bank statements, IDs, live/work priority proofs, HUD 8-hour certificate, and your fixed-rate Pre-Approval Letter.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Submit by FRIDAY, JANUARY 29, 2027 at 4:00 PM EST! Because Jan 31, 2027 is a Sunday, Friday Jan 29 is the final business day to confirm receipt with DHCD staff (9820 Patuxent Woods Dr, Suite 224, Columbia, MD 21046 | 410-313-6318)."
+        },
+        {
+          "instruction": "Save your date-stamped submission receipt or confirmation email from moderateincomehousing@howardcountymd.gov; once approved, your MIHU Certificate of Eligibility stays active for 3 years.",
+          "resource_label": null,
+          "resource_url": null,
+          "tip": "Each year in the MIHU database also earns +1 additional lottery priority point (up to 3 points)."
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "Signed Q1 January 2027 Howard County MIHU Homeownership Application Packet",
+          "how_to_get_it": "Completed official DHCD application bundled with your full income/tax/asset vault, live/work proofs, HUD certificate, and Pre-Approval Letter.",
+          "official_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 2,
+        "estimated_duration_days": 4,
+        "is_hard_deadline": true,
+        "deadline_note": "HARD QUARTERLY GATE: Submit no later than Friday, Jan 29, 2027 (2 days before Sunday, Jan 31 window close) so DHCD confirms completeness before Q1 enrollment closes."
+      },
+      "applies_to_programs": [
+        "hoco-mihu"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "Complete Q1 MIHU Homeownership Application Packet submitted to Howard County DHCD with written/stamped receipt confirmation prior to January 31, 2027."
+    },
+    {
+      "step_id": "step-activate-lottery-sdlp-reservation",
+      "phase_id": "phase-enrollment",
+      "lane_id": "lane-realtor-title",
+      "order_in_phase": 3,
+      "title": "Activate MIHU unit alerts & contract-to-SDLP reservation trigger",
+      "one_word_action": "Verify",
+      "plain_english_summary": "With MIHU submitted and dual pre-approval + HUD certificate complete by Jan 31, set up unit alerts so your lender reserves $40,000 SDLP and MMP funds the day a contract is signed.",
+      "is_parallelizable": false,
+      "depends_on": [
+        "step-submit-mihu-january-packet",
+        "step-confirm-mmp-dpa-stack"
+      ],
+      "unlock_instructions": "Submit your January MIHU application packet and finalize your County + State DPA stacking worksheet first so you are 100% ready to enter unit lotteries and reserve rolling SDLP/MMP funds.",
+      "how_to_complete": [
+        {
+          "instruction": "Monitor Howard County DHCD's available new-construction developer lotteries and resale MIHU listings, AND connect with a buyer's agent experienced in Howard County SDLP/MMP addenda (allow 45-60 day settlement timelines in contracts for county + state secondary review).",
+          "resource_label": "Howard County Available MIHU Properties",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/moderate-income-housing-unit-mihu",
+          "tip": "You can simultaneously watch both MIHU lottery homes ($180k-$400k) and modest open-market Howard County condos/townhomes within your pre-approved budget."
+        },
+        {
+          "instruction": "The day you win an MIHU unit lottery or ratify a resale purchase contract, send the signed contract immediately to your dual-approved lender so they submit your rolling $40,000 HoCo SDLP HomeStarter reservation and lock your MMP / HomeReady + VLIP funds.",
+          "resource_label": "Howard County SDLP Settlement Process",
+          "resource_url": "https://www.howardcountymd.gov/housing-community-development/settlement-downpayment-loan-program",
+          "tip": "Keep credit frozen from new inquiries, avoid big purchases, and save every new paystub/bank statement straight through settlement day!"
+        }
+      ],
+      "required_documents": [
+        {
+          "document_name": "MIHU Submission Receipt + Dual Pre-Approval + HUD Certificate Ready Packet",
+          "how_to_get_it": "Consolidate your completed January qualification bundle into one digital folder ready for developer lotteries and ratified contract submission.",
+          "official_url": null,
+          "cost_usd": 0
+        }
+      ],
+      "timeline": {
+        "due_days_before_deadline": 0,
+        "estimated_duration_days": 2,
+        "is_hard_deadline": true,
+        "deadline_note": "Target Sunday, Jan 31, 2027: 100% of Q1 enrollment and pre-contract grant prerequisites completed on schedule!"
+      },
+      "applies_to_programs": [
+        "ALL"
+      ],
+      "applies_to_applicant_mode": "all",
+      "completion_criteria": "100% of Q1 January enrollment and County/State grant prerequisites completed on or before January 31, 2027, ready for immediate property lottery entry and rolling SDLP/MMP fund reservation."
+    }
+  ],
+  "swimlane_config": {
+    "lanes": [
+      {
+        "lane_id": "lane-homebuyer",
+        "label": "Credit & Paperwork Vault",
+        "owner_role": "Homebuyer",
+        "color_accent_hex": "#1D4ED8"
+      },
+      {
+        "lane_id": "lane-counselor",
+        "label": "HUD Education & Counseling",
+        "owner_role": "Housing Counselor",
+        "color_accent_hex": "#0F766E"
+      },
+      {
+        "lane_id": "lane-lender",
+        "label": "Dual-Approved Lender & Loan",
+        "owner_role": "Lender",
+        "color_accent_hex": "#6D28D9"
+      },
+      {
+        "lane_id": "lane-hoco-dhcd",
+        "label": "Howard County MIHU & SDLP",
+        "owner_role": "Howard County DHCD",
+        "color_accent_hex": "#9A3412"
+      },
+      {
+        "lane_id": "lane-md-mmp",
+        "label": "Maryland MMP & State DPA",
+        "owner_role": "Maryland MMP / State",
+        "color_accent_hex": "#9F1239"
+      },
+      {
+        "lane_id": "lane-realtor-title",
+        "label": "Property Match & Settlement",
+        "owner_role": "Realtor & Title",
+        "color_accent_hex": "#3F6212"
+      }
+    ],
+    "milestones": [
+      {
+        "milestone_id": "ms-paperwork-credit-ready",
+        "label": "Credit & 4-Person Paperwork Vault Ready",
+        "target_date": "2026-12-27",
+        "is_quarterly_gate": false,
+        "required_step_ids": [
+          "step-pull-credit-reports",
+          "step-check-mortgage-fico",
+          "step-build-income-tax-vault",
+          "step-verify-savings-reserves",
+          "step-gather-hoco-priority-docs"
+        ]
+      },
+      {
+        "milestone_id": "ms-hud-certificate-issued",
+        "label": "8-Hour HUD Certificate & MIHU Briefing Done",
+        "target_date": "2027-01-13",
+        "is_quarterly_gate": false,
+        "required_step_ids": [
+          "step-enroll-hud-course",
+          "step-attend-mihu-orientation",
+          "step-complete-hud-counseling"
+        ]
+      },
+      {
+        "milestone_id": "ms-dual-lender-preapproved",
+        "label": "Dual MMP + HoCo SDLP Pre-Approval Issued",
+        "target_date": "2027-01-21",
+        "is_quarterly_gate": false,
+        "required_step_ids": [
+          "step-select-applicant-mode",
+          "step-collect-january-w2-update",
+          "step-get-dual-lender-preapproval"
+        ]
+      },
+      {
+        "milestone_id": "ms-q1-january-enrollment-gate",
+        "label": "Q1 January 31 MIHU & Grant Readiness Gate",
+        "target_date": "2027-01-31",
+        "is_quarterly_gate": true,
+        "required_step_ids": [
+          "step-confirm-mmp-dpa-stack",
+          "step-submit-mihu-january-packet",
+          "step-activate-lottery-sdlp-reservation"
+        ]
+      }
+    ],
+    "critical_path_step_ids": [
+      "step-pull-credit-reports",
+      "step-enroll-hud-course",
+      "step-complete-hud-counseling",
+      "step-get-dual-lender-preapproval",
+      "step-submit-mihu-january-packet",
+      "step-activate-lottery-sdlp-reservation"
+    ]
+  }
+}

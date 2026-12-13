@@ -1,0 +1,834 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hoco-homebuyer.local/schemas/data_contract.schema.json",
+  "title": "Howard County MD First-Time Homebuyer Data Contract",
+  "description": "Strict multi-agent data contract shared by @DomainResearcher, @LogicArchitect, @UXEngineer, @SwimlaneVisualizer, and @NewbieAuditor for the Howard County, Maryland First-Time Homebuyer Web App (Family of 4, $90k-$100k Household Income, End-of-January Enrollment Calibration).",
+  "type": "object",
+  "required": [
+    "meta",
+    "household_profile_defaults",
+    "programs",
+    "what_if_scenarios",
+    "phases",
+    "steps",
+    "swimlane_config"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Global metadata and deadline calibration for the application.",
+      "required": [
+        "schema_version",
+        "last_verified_date",
+        "jurisdiction_county",
+        "jurisdiction_state",
+        "target_enrollment_deadline",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "last_verified_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "jurisdiction_county": {
+          "type": "string",
+          "const": "Howard County"
+        },
+        "jurisdiction_state": {
+          "type": "string",
+          "const": "Maryland"
+        },
+        "target_enrollment_deadline": {
+          "type": "string",
+          "format": "date",
+          "description": "Hard end-of-January target date (e.g., 2027-01-31) used to reverse-calculate all step deadlines so the user qualifies for Q1/quarterly open enrollment windows."
+        },
+        "currency": {
+          "type": "string",
+          "const": "USD"
+        },
+        "hud_ami_reference_year": {
+          "type": "integer",
+          "minimum": 2025
+        },
+        "hud_4_person_ami_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "HUD Area Median Income (100% AMI) for a 4-person household in the Baltimore-Columbia-Towson MSA."
+        }
+      }
+    },
+    "household_profile_defaults": {
+      "type": "object",
+      "description": "Default parameters and configurable income brackets for a family of 4 (2 adults, 2 children).",
+      "required": [
+        "household_size",
+        "adults_count",
+        "children_count",
+        "income_range_min_usd",
+        "income_range_max_usd",
+        "supported_applicant_modes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "household_size": {
+          "type": "integer",
+          "const": 4
+        },
+        "adults_count": {
+          "type": "integer",
+          "const": 2
+        },
+        "children_count": {
+          "type": "integer",
+          "const": 2
+        },
+        "income_range_min_usd": {
+          "type": "number",
+          "default": 90000
+        },
+        "income_range_max_usd": {
+          "type": "number",
+          "default": 100000
+        },
+        "income_slider_step_usd": {
+          "type": "number",
+          "default": 1000
+        },
+        "supported_applicant_modes": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "enum": [
+              "joint_both_adults",
+              "single_adult_1",
+              "single_adult_2"
+            ]
+          }
+        }
+      }
+    },
+    "programs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "All applicable Howard County, Maryland State, and Federal first-time homebuyer grants, deferred loans, forgivable loans, and affordable housing programs (e.g., SDLP, MIHU, MMP 1st Time Advantage, MMP Flex, SmartBuy).",
+      "items": {
+        "$ref": "#/$defs/program"
+      }
+    },
+    "what_if_scenarios": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Pre-modeled and dynamically evaluable comparisons between Single Applicant vs. Joint Applicant across the $90k-$100k income band.",
+      "items": {
+        "$ref": "#/$defs/what_if_scenario"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "High-level sequential phases used to compute % completion bars and structure the minimalist navigation.",
+      "items": {
+        "$ref": "#/$defs/phase"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Granular, actionable checklist mini-steps with strict dependency locking, document gathering guides, and reverse-calibrated timelines.",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "swimlane_config": {
+      "type": "object",
+      "description": "Configuration for the interactive, detailed swimlane roadmap diagram.",
+      "required": [
+        "lanes",
+        "milestones",
+        "critical_path_step_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lanes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "lane_id",
+              "label",
+              "owner_role",
+              "color_accent_hex"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "lane_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "owner_role": {
+                "type": "string",
+                "enum": [
+                  "Homebuyer",
+                  "Housing Counselor",
+                  "Lender",
+                  "Howard County DHCD",
+                  "Maryland MMP / State",
+                  "Realtor & Title"
+                ]
+              },
+              "color_accent_hex": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            }
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "milestone_id",
+              "label",
+              "target_date",
+              "required_step_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "milestone_id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "target_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "is_quarterly_gate": {
+                "type": "boolean",
+                "default": false
+              },
+              "required_step_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "critical_path_step_ids": {
+          "type": "array",
+          "description": "Ordered step_ids that represent the zero-slack critical path to hit the end-of-January deadline.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "program": {
+      "type": "object",
+      "required": [
+        "program_id",
+        "name",
+        "short_name",
+        "jurisdiction",
+        "administering_agency",
+        "benefit_type",
+        "benefit_range",
+        "eligibility",
+        "stacking_rules",
+        "enrollment_schedule",
+        "required_step_ids",
+        "official_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "program_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "jurisdiction": {
+          "type": "string",
+          "enum": [
+            "Howard County",
+            "Maryland State",
+            "Federal",
+            "Employer/Local"
+          ]
+        },
+        "administering_agency": {
+          "type": "string"
+        },
+        "benefit_type": {
+          "type": "string",
+          "enum": [
+            "grant",
+            "deferred_loan",
+            "forgivable_loan",
+            "below_market_mortgage",
+            "reduced_purchase_price_unit",
+            "tax_credit",
+            "student_loan_payoff"
+          ]
+        },
+        "benefit_range": {
+          "type": "object",
+          "required": [
+            "min_usd",
+            "max_usd",
+            "repayment_terms"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percent_of_purchase_price": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "interest_rate_percent": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "repayment_terms": {
+              "type": "string"
+            },
+            "calculation_notes": {
+              "type": "string"
+            }
+          }
+        },
+        "eligibility": {
+          "type": "object",
+          "required": [
+            "household_size_4_income_min_usd",
+            "household_size_4_income_max_usd",
+            "income_counting_rule",
+            "min_credit_score",
+            "credit_score_evaluation_rule",
+            "first_time_buyer_required",
+            "homebuyer_education_required"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "household_size_4_income_min_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "household_size_4_income_max_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ami_percent_cap": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 200
+            },
+            "income_counting_rule": {
+              "type": "string",
+              "enum": [
+                "all_household_adults_regardless_of_loan",
+                "loan_applicants_only",
+                "tax_return_household_agi"
+              ],
+              "description": "Critical for Single vs. Joint modeling: specifies whether non-borrowing spouse income still counts toward the program's income cap."
+            },
+            "min_credit_score": {
+              "type": "integer",
+              "minimum": 300,
+              "maximum": 850
+            },
+            "credit_score_evaluation_rule": {
+              "type": "string",
+              "enum": [
+                "lowest_middle_score_of_applicants",
+                "single_applicant_middle_score",
+                "lender_discretion"
+              ]
+            },
+            "max_dti_percent": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max_purchase_price_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "first_time_buyer_required": {
+              "type": "boolean"
+            },
+            "homebuyer_education_required": {
+              "type": "boolean"
+            },
+            "approved_counseling_agencies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hoco_live_or_work_requirement": {
+              "type": "boolean",
+              "default": false
+            },
+            "minimum_borrower_contribution_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "stacking_rules": {
+          "type": "object",
+          "required": [
+            "stackable_with",
+            "mutually_exclusive_with",
+            "notes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "stackable_with": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mutually_exclusive_with": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "enrollment_schedule": {
+          "type": "object",
+          "required": [
+            "schedule_type",
+            "notes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "schedule_type": {
+              "type": "string",
+              "enum": [
+                "quarterly_window",
+                "rolling_first_come",
+                "annual_lottery",
+                "waitlist"
+              ]
+            },
+            "quarterly_open_months": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "next_open_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "application_cutoff_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "required_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "official_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "what_if_scenario": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "title",
+        "applicant_mode",
+        "assumed_income_usd",
+        "eligible_program_ids",
+        "benefit_summary",
+        "pros",
+        "cons",
+        "plain_english_verdict"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "applicant_mode": {
+          "type": "string",
+          "enum": [
+            "joint_both_adults",
+            "single_adult_1",
+            "single_adult_2"
+          ]
+        },
+        "assumed_income_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "assumed_credit_score_note": {
+          "type": "string"
+        },
+        "eligible_program_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "benefit_summary": {
+          "type": "object",
+          "required": [
+            "min_total_assistance_usd",
+            "max_total_assistance_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min_total_assistance_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_total_assistance_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "estimated_max_buying_power_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "pros": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "cons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "plain_english_verdict": {
+          "type": "string",
+          "maxLength": 280
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "required": [
+        "phase_id",
+        "order",
+        "title",
+        "button_label",
+        "target_start_days_before_deadline",
+        "target_end_days_before_deadline",
+        "short_summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "phase_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "button_label": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "One-word (or max two-word) button text for the minimalist UI."
+        },
+        "target_start_days_before_deadline": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_end_days_before_deadline": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "short_summary": {
+          "type": "string",
+          "maxLength": 180
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "step_id",
+        "phase_id",
+        "lane_id",
+        "order_in_phase",
+        "title",
+        "one_word_action",
+        "plain_english_summary",
+        "is_parallelizable",
+        "depends_on",
+        "unlock_instructions",
+        "how_to_complete",
+        "required_documents",
+        "timeline",
+        "applies_to_programs",
+        "applies_to_applicant_mode",
+        "completion_criteria"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "phase_id": {
+          "type": "string"
+        },
+        "lane_id": {
+          "type": "string"
+        },
+        "order_in_phase": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Large-font headline for the focused single-step view."
+        },
+        "one_word_action": {
+          "type": "string",
+          "pattern": "^[A-Za-z]+$",
+          "maxLength": 15,
+          "description": "Strict single-word CTA button label (e.g., Check, Gather, Apply, Enroll, Upload, Next)."
+        },
+        "plain_english_summary": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Zero-jargon explanation tailored for a complete first-time homebuyer."
+        },
+        "is_parallelizable": {
+          "type": "boolean",
+          "description": "True if this step can be worked on simultaneously with other unlocked steps."
+        },
+        "depends_on": {
+          "type": "array",
+          "description": "Array of step_ids that MUST be marked complete before this step unlocks. Empty array means unlocked from Day 1.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unlock_instructions": {
+          "type": "string",
+          "description": "Message shown in the lock modal when a user clicks a locked step, explaining what prerequisite steps and items are needed to unlock it."
+        },
+        "how_to_complete": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Ordered micro-steps (e.g., exact site to pull credit report, which FICO version lenders use, exact phone/portal to book HUD counseling).",
+          "items": {
+            "type": "object",
+            "required": [
+              "instruction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "instruction": {
+                "type": "string"
+              },
+              "resource_label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resource_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "tip": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required_documents": {
+          "type": "array",
+          "description": "Paperwork/artifacts needed for this step and how to get them.",
+          "items": {
+            "type": "object",
+            "required": [
+              "document_name",
+              "how_to_get_it"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "document_name": {
+                "type": "string"
+              },
+              "how_to_get_it": {
+                "type": "string"
+              },
+              "official_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "cost_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "timeline": {
+          "type": "object",
+          "required": [
+            "due_days_before_deadline",
+            "estimated_duration_days",
+            "is_hard_deadline"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "due_days_before_deadline": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "estimated_duration_days": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "is_hard_deadline": {
+              "type": "boolean"
+            },
+            "deadline_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "applies_to_programs": {
+          "type": "array",
+          "minItems": 1,
+          "description": "List of program_ids this step unlocks or supports, or ['ALL'].",
+          "items": {
+            "type": "string"
+          }
+        },
+        "applies_to_applicant_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "joint_only",
+            "single_only"
+          ]
+        },
+        "completion_criteria": {
+          "type": "string",
+          "description": "Concrete proof or outcome confirming the user can check off this step."
+        }
+      }
+    }
+  }
+}
